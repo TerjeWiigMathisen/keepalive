@@ -3,15 +3,6 @@
 
 use core::ptr;
 
-// Define WinMain as the actual symbol
-#[unsafe(no_mangle)]
-pub unsafe extern "system" fn WinMain(
-    hInstance: *mut u8,
-    _hPrevInstance: *mut u8,
-    _lpCmdLine: *mut u8,
-    _nCmdShow: i32,
-) -> i32
-{
     unsafe extern "system" {
         fn SetThreadExecutionState(esFlags: u32) -> u32;
         fn ExitProcess(uExitCode: u32) -> !;
@@ -23,6 +14,16 @@ pub unsafe extern "system" fn WinMain(
         ) -> i32;
     }
 
+#[allow(non_snake_case)]
+// Define WinMain as the actual symbol
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn WinMain(
+    _hInstance: *mut u8,
+    _hPrevInstance: *mut u8,
+    _lpCmdLine: *mut u8,
+    _nCmdShow: i32,
+) -> i32
+{
     const ES_CONTINUOUS: u32 = 0x80000000;
     const ES_SYSTEM_REQUIRED: u32 = 0x00000001;
     const MB_OK: u32 = 0x00000000;

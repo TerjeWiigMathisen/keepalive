@@ -1,11 +1,11 @@
 fn main() {
-    // Link Windows libraries
     println!("cargo:rustc-link-lib=user32");
     println!("cargo:rustc-link-lib=kernel32");
 
-    // Specify Windows GUI subsystem
-    println!("cargo:rustc-cdylib-link-arg=/SUBSYSTEM:WINDOWS");
-    
-    // Override entry point to WinMain
-    println!("cargo:rustc-cdylib-link-arg=/ENTRY:WinMain");
+    let subsystem_arg = if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
+        "/SUBSYSTEM:WINDOWS"
+    } else {
+        "-Wl,--subsystem,windows"
+    };
+    println!("cargo:rustc-link-arg-bin=keepalive={subsystem_arg}");
 }

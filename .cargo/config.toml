@@ -1,8 +1,8 @@
 [target.x86_64-pc-windows-gnu]
 rustflags = [
-    "-C", "link-args=-Wl,--subsystem,windows -Wl,--gc-sections kernel32.lib user32.lib",
+    "-C", "link-args=-Wl,--gc-sections",
 ]
 [target.x86_64-pc-windows-msvc]
 rustflags = [
-    "-C", "link-args=/SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF",
+    "-C", "link-args=/OPT:REF /OPT:ICF",
 ]
